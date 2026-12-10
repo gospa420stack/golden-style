@@ -51,8 +51,11 @@ body { margin: 0; font-family: 'Inter', sans-serif; background: var(--bg); color
 .lux-media { flex: 1 1 50%; display: block; }
 .lux-media img { width: 100%; height: 100%; max-height: 420px; object-fit: cover; border-radius: 14px; display: block; transition: transform 420ms ease, box-shadow 420ms ease; }
 .lux-media:hover img { transform: scale(1.03); box-shadow: 0 22px 48px rgba(25,20,18,0.12); }
+.lux-media--captioned { position: relative; }
+.lux-image-caption { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; margin: 0; padding: 0.85rem 1rem; border: 1px solid rgba(255,255,255,0.55); border-radius: 10px; background: rgba(255,253,248,0.9); color: var(--text); font-size: clamp(0.85rem, 1.3vw, 1rem); font-weight: 600; line-height: 1.45; text-align: center; box-shadow: 0 12px 28px rgba(25,20,18,0.18); backdrop-filter: blur(8px); }
+.lux-image-caption strong { color: #000; }
 .lux-content { flex: 1 1 50%; min-width: 0; }
-.lux-content h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.25rem, 2.2vw, 1.6rem); margin: 0 0 0.6rem; }
+.lux-content h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.25rem, 2.2vw, 1.6rem); margin: 0 0 0.6rem; text-align: center; }
 .lux-content p { margin: 0 0 0.6rem; color: var(--muted); }
 .lux-content .lux-muted { color: var(--muted); font-weight: 500; }
 .lux-section--reverse .lux-inner { flex-direction: row-reverse; }
@@ -90,6 +93,10 @@ body { margin: 0; font-family: 'Inter', sans-serif; background: var(--bg); color
   .lux-cta { flex-direction: column; gap: 0.6rem; padding: 1rem; }
   .lux-cta-text { text-align: center; }
 }
+@media (max-width: 900px) {
+  .lux-content .lux-muted { text-align: center; }
+  .lux-content .lux-cta-btn { display: block; width: fit-content; margin: 20px auto 0; }
+}
 @media (max-width: 470px) {
   .lux-section--reverse .lux-inner {
     display: grid;
@@ -112,6 +119,14 @@ body { margin: 0; font-family: 'Inter', sans-serif; background: var(--bg); color
     max-height: none;
     border-radius: 10px;
     object-fit: cover;
+  }
+  .lux-image-caption {
+    left: 0.65rem;
+    right: 0.65rem;
+    bottom: 0.65rem;
+    padding: 0.65rem 0.75rem;
+    font-size: 0.78rem;
+    line-height: 1.35;
   }
   .lux-section--reverse .lux-content h2 {
     margin: 0;

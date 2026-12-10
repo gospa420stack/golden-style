@@ -674,7 +674,9 @@ section {
   gap: 1rem;
 }
 
-.instagram-gallery img {
+.instagram-gallery img,
+.instagram-gallery video {
+  width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 16px;
@@ -682,7 +684,8 @@ section {
   transition: transform 0.3s ease;
 }
 
-.instagram-gallery img:hover {
+.instagram-gallery img:hover,
+.instagram-gallery video:hover {
   transform: translateY(-4px);
 }
 
@@ -844,6 +847,12 @@ input, select, textarea {
   border-radius: 999px;
   font-weight: 700;
   box-shadow: 0 8px 20px rgba(37, 211, 102, 0.25);
+}
+
+@media (min-width: 901px) {
+  .golden-design-divider {
+    display: none;
+  }
 }
 
 @media (max-width: 900px) {
