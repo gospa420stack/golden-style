@@ -241,9 +241,11 @@
 
     <div class="modal" id="galleryModal" aria-hidden="true">
       <div class="modal-card">
-        <button class="modal-close" id="modalClose">×</button>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Zatvori pregled slike">×</button>
         <img loading="lazy" class="modal-logo" src="images/logo.png" alt="Golden Style" />
+        <button class="gallery-modal-nav gallery-modal-prev" id="modalPrevious" type="button" aria-label="Prethodna slika">‹</button>
         <img loading="lazy" id="modalImage" src="" alt="Pregled izabranog dizajna" />
+        <button class="gallery-modal-nav gallery-modal-next" id="modalNext" type="button" aria-label="Sljedeća slika">›</button>
         <a class="btn btn-primary" id="modalRequestButton" href="contact.html">Zatraži ovaj dizajn</a>
       </div>
     </div>

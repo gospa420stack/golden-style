@@ -3,6 +3,8 @@ const galleryCards = document.querySelectorAll('.gallery-card');
 const modal = document.getElementById('galleryModal');
 const modalImage = document.getElementById('modalImage');
 const modalClose = document.getElementById('modalClose');
+const modalPrevious = document.getElementById('modalPrevious');
+const modalNext = document.getElementById('modalNext');
 const modalRequestButton = document.getElementById('modalRequestButton');
 const faceTreatmentButton = document.querySelector('.face-treatment-button');
 const faceTreatmentModal = document.getElementById('faceTreatmentModal');
@@ -15,6 +17,7 @@ const serviceDetailDescription = document.getElementById('serviceDetailDescripti
 const serviceDetailBooking = document.getElementById('serviceDetailBooking');
 let faceTreatmentReturnFocus = null;
 let galleryReturnFocus = null;
+let galleryActiveCard = null;
 let serviceDetailReturnFocus = null;
 
 function restoreModalFocus(modal, returnFocus) {
@@ -142,24 +145,49 @@ filterChips.forEach((chip) => {
 document.querySelectorAll('.gallery-image-button').forEach((button) => {
   button.addEventListener('click', () => {
     const card = button.closest('.gallery-card');
-    const modelNumber = card?.dataset.modelNumber;
     const image = button.querySelector('img');
 
-    if (!image || !modelNumber) {
+    if (!card || !image || !modal || !modalImage) {
       return;
     }
 
-    modalImage.src = image.src;
-    if (modalRequestButton) {
-      const bookingParams = new URLSearchParams({ service: `Model ${modelNumber}`, model: modelNumber });
-      modalRequestButton.href = `contact.html?${bookingParams.toString()}`;
-      modalRequestButton.textContent = 'Zatraži ovaj dizajn';
-    }
+    galleryActiveCard = card;
+    showGalleryCard(card);
     galleryReturnFocus = document.activeElement;
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
   });
 });
+
+function showGalleryCard(card) {
+  const image = card.querySelector('.gallery-image-button img');
+  const modelNumber = card.querySelector('.model-number')?.textContent.trim() || card.dataset.modelNumber;
+
+  if (!image || !modalImage) {
+    return;
+  }
+
+  modalImage.src = image.src;
+  modalImage.alt = `Pregled modela ${modelNumber}`;
+  if (modalRequestButton && modelNumber) {
+    const bookingParams = new URLSearchParams({ service: `Model ${modelNumber}`, model: modelNumber });
+    modalRequestButton.href = `contact.html?${bookingParams.toString()}`;
+    modalRequestButton.textContent = 'Zatraži ovaj dizajn';
+  }
+}
+
+function showAdjacentGalleryCard(direction) {
+  const visibleCards = Array.from(galleryCards).filter((card) => card.style.display !== 'none');
+  const currentIndex = visibleCards.indexOf(galleryActiveCard);
+
+  if (currentIndex === -1 || visibleCards.length < 2) {
+    return;
+  }
+
+  const nextIndex = (currentIndex + direction + visibleCards.length) % visibleCards.length;
+  galleryActiveCard = visibleCards[nextIndex];
+  showGalleryCard(galleryActiveCard);
+}
 
 function closeGalleryModal() {
   if (!modal) {
@@ -170,9 +198,21 @@ function closeGalleryModal() {
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden', 'true');
   galleryReturnFocus = null;
+  galleryActiveCard = null;
 }
 
 modalClose.addEventListener('click', closeGalleryModal);
+modalPrevious.addEventListener('click', () => showAdjacentGalleryCard(-1));
+modalNext.addEventListener('click', () => showAdjacentGalleryCard(1));
 modal.addEventListener('click', (event) => {
   if (event.target === modal) closeGalleryModal();
+});
+modal.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowLeft') {
+    event.preventDefault();
+    showAdjacentGalleryCard(-1);
+  } else if (event.key === 'ArrowRight') {
+    event.preventDefault();
+    showAdjacentGalleryCard(1);
+  }
 });
